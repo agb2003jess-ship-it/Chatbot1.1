@@ -2,52 +2,66 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>ChatBot con Internet</title>
+<title>Chatbot - Jefatura Política de Urcuquí</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(135deg, #004b8d, #0072c6);
     height: 100vh; display: flex; justify-content: center; align-items: center;
   }
   .chat {
-    width: 400px; height: 620px; background: #fff; border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden;
+    width: 420px; height: 650px; background: #fff; border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden;
   }
   .header {
-    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
-    padding: 18px; display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, #004b8d, #0072c6); color: white;
+    padding: 15px 20px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 3px solid #f4c430;
   }
-  .header .avatar { font-size: 28px; }
-  .header h3 { font-size: 16px; }
-  .header p { font-size: 12px; opacity: 0.85; }
+  .escudo {
+    width: 45px; height: 45px; background: white; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 22px; color: #004b8d; font-weight: bold;
+  }
+  .header-info h3 { font-size: 15px; }
+  .header-info p { font-size: 11px; opacity: 0.9; }
   .online { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
   .body {
-    flex: 1; padding: 20px; overflow-y: auto; background: #f7f8fc;
-    display: flex; flex-direction: column; gap: 12px;
+    flex: 1; padding: 15px; overflow-y: auto; background: #f4f7fb;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .msg { max-width: 80%; padding: 10px 14px; border-radius: 15px; font-size: 14px; line-height: 1.4; animation: fadeIn .3s; }
-  .bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-  .user { background: linear-gradient(135deg, #667eea, #764ba2); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .bot b { color: #667eea; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; animation: fadeIn .3s; }
+  .bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); border-left: 3px solid #004b8d; }
+  .user { background: #004b8d; color: white; align-self: flex-end; border-bottom-right-radius: 3px; }
+  .bot b { color: #004b8d; }
+  .bot ul { margin: 5px 0 0 15px; }
+  .bot li { margin: 3px 0; }
 
-  .typing { display: none; padding: 10px 14px; background: #fff; border-radius: 15px; width: fit-content; gap: 4px; }
+  .opciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .opciones button {
+    background: #e8f1fb; color: #004b8d; border: 1px solid #0072c6;
+    padding: 6px 10px; border-radius: 15px; font-size: 11px; cursor: pointer;
+    transition: 0.2s;
+  }
+  .opciones button:hover { background: #004b8d; color: white; }
+
+  .typing { display: none; padding: 10px 14px; background: #fff; border-radius: 12px; width: fit-content; gap: 4px; border-left: 3px solid #004b8d; }
   .typing.active { display: flex; }
-  .typing span { width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: bounce 1.4s infinite; }
+  .typing span { width: 7px; height: 7px; background: #004b8d; border-radius: 50%; animation: bounce 1.4s infinite; }
   .typing span:nth-child(2) { animation-delay: .2s; }
   .typing span:nth-child(3) { animation-delay: .4s; }
 
-  .footer { padding: 15px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 10px; }
-  .footer input { flex: 1; padding: 12px 15px; border: 1px solid #ddd; border-radius: 25px; outline: none; font-size: 14px; }
-  .footer input:focus { border-color: #667eea; }
+  .footer { padding: 12px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 8px; }
+  .footer input { flex: 1; padding: 10px 14px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-size: 13px; }
+  .footer input:focus { border-color: #004b8d; }
   .footer button {
-    width: 45px; height: 45px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
-    cursor: pointer; font-size: 18px;
+    width: 42px; height: 42px; border-radius: 50%; border: none;
+    background: #004b8d; color: white; cursor: pointer; font-size: 16px;
   }
 
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes bounce { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
 </style>
 </head>
@@ -55,28 +69,31 @@
 
 <div class="chat">
   <div class="header">
-    <div class="avatar">🌐</div>
-    <div>
-      <h3>Asistente Web</h3>
-      <p><span class="online"></span>Conectado a internet</p>
+    <div class="escudo">JP</div>
+    <div class="header-info">
+      <h3>Jefatura Política de Urcuquí</h3>
+      <p><span class="online"></span>Asistente Virtual Ciudadano</p>
     </div>
   </div>
 
   <div class="body" id="body">
-    <div class="msg bot">
-      ¡Hola! Puedo conectarme a internet para:<br>
-      • 🕐 <b>hora</b> — hora actual (Ecuador)<br>
-      • 📅 <b>fecha</b> — fecha de hoy<br>
-      • 🌤️ <b>clima</b> — clima actual<br>
-      • 📖 <b>definir [palabra]</b> — significado en inglés<br>
-      • 🔍 <b>buscar [texto]</b> — abrir Google<br>
-      • 🌍 <b>mi ip</b> — tu IP pública
+    <div class="msg bot" id="bienvenida">
+      🏛️ Bienvenido al asistente virtual de la <b>Jefatura Política del Cantón Urcuquí</b>.<br><br>
+      ¿En qué puedo ayudarte hoy? Selecciona una opción o escribe tu consulta:
+      <div class="opciones">
+        <button onclick="responder('horarios')">🕐 Horarios</button>
+        <button onclick="responder('ubicacion')">📍 Ubicación</button>
+        <button onclick="responder('tramites')">📋 Trámites</button>
+        <button onclick="responder('requisitos')">📄 Requisitos</button>
+        <button onclick="responder('contacto')">📞 Contacto</button>
+        <button onclick="responder('quejas')">📝 Quejas</button>
+      </div>
     </div>
     <div class="typing" id="typing"><span></span><span></span><span></span></div>
   </div>
 
   <div class="footer">
-    <input type="text" id="input" placeholder="Escribe un comando..." autocomplete="off">
+    <input type="text" id="input" placeholder="Escribe tu consulta..." autocomplete="off">
     <button onclick="enviar()">➤</button>
   </div>
 </div>
@@ -86,90 +103,128 @@ const body = document.getElementById('body');
 const input = document.getElementById('input');
 const typing = document.getElementById('typing');
 
-function addMsg(text, isUser) {
+const respuestas = {
+  horarios: {
+    texto: `🕐 <b>Horarios de atención:</b>
+      <ul>
+        <li>Lunes a Viernes: <b>08:00 - 17:00</b></li>
+        <li>Sábados, domingos y feriados: cerrado</li>
+        <li>Atención continua (sin cierre al mediodía)</li>
+      </ul>`,
+    opciones: ['tramites', 'contacto']
+  },
+  ubicacion: {
+    texto: `📍 <b>Ubicación:</b><br>
+      Calle Principal s/n, frente al parque central.<br>
+      Cantón Urcuquí, Provincia de Imbabura, Ecuador.<br><br>
+      🚌 <b>Referencia:</b> A 100 m del GAD Parroquial.`,
+    opciones: ['horarios', 'contacto']
+  },
+  tramites: {
+    texto: `📋 <b>Trámites que atendemos:</b>
+      <ul>
+        <li>Autorizaciones de eventos públicos</li>
+        <li>Actas de tenencia de armas</li>
+        <li>Certificaciones de buena conducta</li>
+        <li>Medidas cautelares y protección</li>
+        <li>Resolución de conflictos vecinales</li>
+        <li>Permisos de funcionamiento</li>
+      </ul>`,
+    opciones: ['requisitos', 'contacto']
+  },
+  requisitos: {
+    texto: `📄 <b>Requisitos generales:</b>
+      <ul>
+        <li>Cédula de identidad (original y copia)</li>
+        <li>Formulario de solicitud (entregado en ventanilla)</li>
+        <li>Documentos de respaldo según el trámite</li>
+        <li>Comparecencia personal (salvo excepciones)</li>
+      </ul>
+      ⏱️ <b>Tiempo de respuesta:</b> 3 a 5 días hábiles.`,
+    opciones: ['tramites', 'contacto']
+  },
+  contacto: {
+    texto: `📞 <b>Contacto:</b>
+      <ul>
+        <li>Teléfono: (06) 2XX-XXXX</li>
+        <li>Email: jefatura.urcuqui@gob.ec</li>
+        <li>WhatsApp institucional: 0999-XXX-XXX</li>
+      </ul>`,
+    opciones: ['horarios', 'ubicacion']
+  },
+  quejas: {
+    texto: `📝 <b>Quejas y sugerencias:</b>
+      <ul>
+        <li>Libro de reclamaciones físico en ventanilla</li>
+        <li>Correo: quejas.urcuqui@gob.ec</li>
+        <li>Presencial: Lunes a Viernes</li>
+      </ul>
+      Su opinión nos ayuda a mejorar el servicio.`,
+    opciones: ['contacto', 'tramites']
+  },
+  default: {
+    texto: `🤔 No encontré información sobre eso. Puedes preguntarme sobre:
+      <ul>
+        <li>Horarios de atención</li>
+        <li>Ubicación de la jefatura</li>
+        <li>Trámites disponibles</li>
+        <li>Requisitos generales</li>
+        <li>Contacto institucional</li>
+        <li>Quejas y sugerencias</li>
+      </ul>`,
+    opciones: ['horarios', 'tramites', 'contacto']
+  }
+};
+
+function addMsg(texto, isUser, opciones = []) {
   const div = document.createElement('div');
   div.className = 'msg ' + (isUser ? 'user' : 'bot');
-  div.innerHTML = text;
+  let html = texto;
+  if (opciones.length > 0) {
+    html += '<div class="opciones">';
+    opciones.forEach(op => {
+      const label = {
+        horarios: '🕐 Horarios', ubicacion: '📍 Ubicación',
+        tramites: '📋 Trámites', requisitos: '📄 Requisitos',
+        contacto: '📞 Contacto', quejas: '📝 Quejas'
+      }[op];
+      html += `<button onclick="responder('${op}')">${label}</button>`;
+    });
+    html += '</div>';
+  }
+  div.innerHTML = html;
   body.insertBefore(div, typing);
   body.scrollTop = body.scrollHeight;
 }
 
-async function getHora() {
-  try {
-    const r = await fetch('https://worldtimeapi.org/api/timezone/America/Guayaquil');
-    const d = await r.json();
-    const fecha = new Date(d.datetime);
-    return `🕐 Hora en Ecuador: <b>${fecha.toLocaleTimeString('es-EC')}</b>`;
-  } catch { return '⚠️ No se pudo obtener la hora.'; }
+function buscarRespuesta(texto) {
+  const t = texto.toLowerCase();
+  if (t.includes('horario') || t.includes('atiende') || t.includes('hora')) return 'horarios';
+  if (t.includes('ubicacion') || t.includes('dirección') || t.includes('donde') || t.includes('dónde')) return 'ubicacion';
+  if (t.includes('trámite') || t.includes('tramite') || t.includes('gestión') || t.includes('gestion')) return 'tramites';
+  if (t.includes('requisito') || t.includes('documento') || t.includes('necesito')) return 'requisitos';
+  if (t.includes('contacto') || t.includes('teléfono') || t.includes('telefono') || t.includes('correo') || t.includes('email')) return 'contacto';
+  if (t.includes('queja') || t.includes('sugerencia') || t.includes('reclamo') || t.includes('denuncia')) return 'quejas';
+  return 'default';
 }
 
-async function getFecha() {
-  try {
-    const r = await fetch('https://worldtimeapi.org/api/timezone/America/Guayaquil');
-    const d = await r.json();
-    const fecha = new Date(d.datetime);
-    return `📅 Hoy es: <b>${fecha.toLocaleDateString('es-EC', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}</b>`;
-  } catch { return '⚠️ No se pudo obtener la fecha.'; }
+function responder(clave) {
+  const r = respuestas[clave] || respuestas.default;
+  typing.classList.add('active');
+  body.scrollTop = body.scrollHeight;
+  setTimeout(() => {
+    typing.classList.remove('active');
+    addMsg(r.texto, false, r.opciones);
+  }, 700);
 }
 
-async function getClima() {
-  try {
-    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=0.36&longitude=-78.21&current_weather=true');
-    const d = await r.json();
-    const t = d.current_weather.temperature;
-    const w = d.current_weather.windspeed;
-    return `🌤️ Clima en Urcuquí: <b>${t}°C</b>, viento ${w} km/h`;
-  } catch { return '⚠️ No se pudo obtener el clima.'; }
-}
-
-async function getDefinicion(palabra) {
-  try {
-    const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${palabra}`);
-    if (!r.ok) return `❓ No encontré definición de "${palabra}".`;
-    const d = await r.json();
-    const def = d[0].meanings[0].definitions[0].definition;
-    return `📖 <b>${palabra}</b>: ${def}`;
-  } catch { return '⚠️ Error al buscar la palabra.'; }
-}
-
-async function getIP() {
-  try {
-    const r = await fetch('https://api.ipify.org?format=json');
-    const d = await r.json();
-    return `🌍 Tu IP pública es: <b>${d.ip}</b>`;
-  } catch { return '⚠️ No se pudo obtener tu IP.'; }
-}
-
-async function procesar(texto) {
-  const t = texto.toLowerCase().trim();
-
-  if (t.includes('hora')) return await getHora();
-  if (t.includes('fecha') || t.includes('día') || t.includes('dia')) return await getFecha();
-  if (t.includes('clima') || t.includes('temperatura')) return await getClima();
-  if (t.includes('ip')) return await getIP();
-  if (t.startsWith('definir') || t.startsWith('significado')) {
-    const palabra = t.replace(/definir|significado|de|la|el/g, '').trim();
-    return await getDefinicion(palabra);
-  }
-  if (t.startsWith('buscar')) {
-    const q = t.replace('buscar', '').trim();
-    window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank');
-    return `🔍 Abriendo búsqueda de "<b>${q}</b>" en Google...`;
-  }
-  return '🤔 No entendí. Prueba con: <b>hora</b>, <b>fecha</b>, <b>clima</b>, <b>definir [palabra]</b>, <b>buscar [texto]</b> o <b>mi ip</b>.';
-}
-
-async function enviar() {
+function enviar() {
   const texto = input.value.trim();
   if (!texto) return;
   addMsg(texto, true);
   input.value = '';
-  typing.classList.add('active');
-  body.scrollTop = body.scrollHeight;
-
-  const resp = await procesar(texto);
-  typing.classList.remove('active');
-  addMsg(resp, false);
+  const clave = buscarRespuesta(texto);
+  responder(clave);
 }
 
 input.addEventListener('keypress', e => { if (e.key === 'Enter') enviar(); });
