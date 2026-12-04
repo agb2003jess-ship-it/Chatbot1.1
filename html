@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ChatBot con Internet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+  }
+  .chat {
+    width: 400px; height: 620px; background: #fff; border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+    padding: 18px; display: flex; align-items: center; gap: 12px;
+  }
+  .header .avatar { font-size: 28px; }
+  .header h3 { font-size: 16px; }
+  .header p { font-size: 12px; opacity: 0.85; }
+  .online { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+  .body {
+    flex: 1; padding: 20px; overflow-y: auto; background: #f7f8fc;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 15px; font-size: 14px; line-height: 1.4; animation: fadeIn .3s; }
+  .bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .user { background: linear-gradient(135deg, #667eea, #764ba2); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bot b { color: #667eea; }
+
+  .typing { display: none; padding: 10px 14px; background: #fff; border-radius: 15px; width: fit-content; gap: 4px; }
+  .typing.active { display: flex; }
+  .typing span { width: 7px; height: 7px; background: #aaa; border-radius: 50%; animation: bounce 1.4s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+
+  .footer { padding: 15px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 10px; }
+  .footer input { flex: 1; padding: 12px 15px; border: 1px solid #ddd; border-radius: 25px; outline: none; font-size: 14px; }
+  .footer input:focus { border-color: #667eea; }
+  .footer button {
+    width: 45px; height: 45px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, #667eea, #764ba2); color: white;
+    cursor: pointer; font-size: 18px;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounce { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<div class="chat">
+  <div class="header">
+    <div class="avatar">🌐</div>
+    <div>
+      <h3>Asistente Web</h3>
+      <p><span class="online"></span>Conectado a internet</p>
+    </div>
+  </div>
+
+  <div class="body" id="body">
+    <div class="msg bot">
+      ¡Hola! Puedo conectarme a internet para:<br>
+      • 🕐 <b>hora</b> — hora actual (Ecuador)<br>
+      • 📅 <b>fecha</b> — fecha de hoy<br>
+      • 🌤️ <b>clima</b> — clima actual<br>
+      • 📖 <b>definir [palabra]</b> — significado en inglés<br>
+      • 🔍 <b>buscar [texto]</b> — abrir Google<br>
+      • 🌍 <b>mi ip</b> — tu IP pública
+    </div>
+    <div class="typing" id="typing"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="footer">
+    <input type="text" id="input" placeholder="Escribe un comando..." autocomplete="off">
+    <button onclick="enviar()">➤</button>
+  </div>
+</div>
+
+<script>
+const body = document.getElementById('body');
+const input = document.getElementById('input');
+const typing = document.getElementById('typing');
+
+function addMsg(text, isUser) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isUser ? 'user' : 'bot');
+  div.innerHTML = text;
+  body.insertBefore(div, typing);
+  body.scrollTop = body.scrollHeight;
+}
+
+async function getHora() {
+  try {
+    const r = await fetch('https://worldtimeapi.org/api/timezone/America/Guayaquil');
+    const d = await r.json();
+    const fecha = new Date(d.datetime);
+    return `🕐 Hora en Ecuador: <b>${fecha.toLocaleTimeString('es-EC')}</b>`;
+  } catch { return '⚠️ No se pudo obtener la hora.'; }
+}
+
+async function getFecha() {
+  try {
+    const r = await fetch('https://worldtimeapi.org/api/timezone/America/Guayaquil');
+    const d = await r.json();
+    const fecha = new Date(d.datetime);
+    return `📅 Hoy es: <b>${fecha.toLocaleDateString('es-EC', {weekday:'long', year:'numeric', month:'long', day:'numeric'})}</b>`;
+  } catch { return '⚠️ No se pudo obtener la fecha.'; }
+}
+
+async function getClima() {
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=0.36&longitude=-78.21&current_weather=true');
+    const d = await r.json();
+    const t = d.current_weather.temperature;
+    const w = d.current_weather.windspeed;
+    return `🌤️ Clima en Urcuquí: <b>${t}°C</b>, viento ${w} km/h`;
+  } catch { return '⚠️ No se pudo obtener el clima.'; }
+}
+
+async function getDefinicion(palabra) {
+  try {
+    const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${palabra}`);
+    if (!r.ok) return `❓ No encontré definición de "${palabra}".`;
+    const d = await r.json();
+    const def = d[0].meanings[0].definitions[0].definition;
+    return `📖 <b>${palabra}</b>: ${def}`;
+  } catch { return '⚠️ Error al buscar la palabra.'; }
+}
+
+async function getIP() {
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    const d = await r.json();
+    return `🌍 Tu IP pública es: <b>${d.ip}</b>`;
+  } catch { return '⚠️ No se pudo obtener tu IP.'; }
+}
+
+async function procesar(texto) {
+  const t = texto.toLowerCase().trim();
+
+  if (t.includes('hora')) return await getHora();
+  if (t.includes('fecha') || t.includes('día') || t.includes('dia')) return await getFecha();
+  if (t.includes('clima') || t.includes('temperatura')) return await getClima();
+  if (t.includes('ip')) return await getIP();
+  if (t.startsWith('definir') || t.startsWith('significado')) {
+    const palabra = t.replace(/definir|significado|de|la|el/g, '').trim();
+    return await getDefinicion(palabra);
+  }
+  if (t.startsWith('buscar')) {
+    const q = t.replace('buscar', '').trim();
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank');
+    return `🔍 Abriendo búsqueda de "<b>${q}</b>" en Google...`;
+  }
+  return '🤔 No entendí. Prueba con: <b>hora</b>, <b>fecha</b>, <b>clima</b>, <b>definir [palabra]</b>, <b>buscar [texto]</b> o <b>mi ip</b>.';
+}
+
+async function enviar() {
+  const texto = input.value.trim();
+  if (!texto) return;
+  addMsg(texto, true);
+  input.value = '';
+  typing.classList.add('active');
+  body.scrollTop = body.scrollHeight;
+
+  const resp = await procesar(texto);
+  typing.classList.remove('active');
+  addMsg(resp, false);
+}
+
+input.addEventListener('keypress', e => { if (e.key === 'Enter') enviar(); });
+</script>
+</body>
+</html>
