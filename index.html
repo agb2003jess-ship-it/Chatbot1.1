@@ -1,233 +1,141 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Chatbot - Jefatura Política de Urcuquí</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente Jefatura Política de Urcuquí</title>
+<meta name="description" content="Preguntas frecuentes sobre trámites de la Jefatura Política de Urcuquí, Imbabura, Ecuador.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #004b8d, #0072c6);
-    height: 100vh; display: flex; justify-content: center; align-items: center;
-  }
-  .chat {
-    width: 420px; height: 650px; background: #fff; border-radius: 15px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden;
-  }
-  .header {
-    background: linear-gradient(135deg, #004b8d, #0072c6); color: white;
-    padding: 15px 20px; display: flex; align-items: center; gap: 12px;
-    border-bottom: 3px solid #f4c430;
-  }
-  .escudo {
-    width: 45px; height: 45px; background: white; border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
-    font-size: 22px; color: #004b8d; font-weight: bold;
-  }
-  .header-info h3 { font-size: 15px; }
-  .header-info p { font-size: 11px; opacity: 0.9; }
-  .online { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; display: inline-block; margin-right: 5px; }
-
-  .body {
-    flex: 1; padding: 15px; overflow-y: auto; background: #f4f7fb;
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; animation: fadeIn .3s; }
-  .bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 3px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); border-left: 3px solid #004b8d; }
-  .user { background: #004b8d; color: white; align-self: flex-end; border-bottom-right-radius: 3px; }
-  .bot b { color: #004b8d; }
-  .bot ul { margin: 5px 0 0 15px; }
-  .bot li { margin: 3px 0; }
-
-  .opciones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .opciones button {
-    background: #e8f1fb; color: #004b8d; border: 1px solid #0072c6;
-    padding: 6px 10px; border-radius: 15px; font-size: 11px; cursor: pointer;
-    transition: 0.2s;
-  }
-  .opciones button:hover { background: #004b8d; color: white; }
-
-  .typing { display: none; padding: 10px 14px; background: #fff; border-radius: 12px; width: fit-content; gap: 4px; border-left: 3px solid #004b8d; }
-  .typing.active { display: flex; }
-  .typing span { width: 7px; height: 7px; background: #004b8d; border-radius: 50%; animation: bounce 1.4s infinite; }
-  .typing span:nth-child(2) { animation-delay: .2s; }
-  .typing span:nth-child(3) { animation-delay: .4s; }
-
-  .footer { padding: 12px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 8px; }
-  .footer input { flex: 1; padding: 10px 14px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-size: 13px; }
-  .footer input:focus { border-color: #004b8d; }
-  .footer button {
-    width: 42px; height: 42px; border-radius: 50%; border: none;
-    background: #004b8d; color: white; cursor: pointer; font-size: 16px;
-  }
-
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes bounce { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
+:root{--azul:#14284b;--amarillo:#f2b705;--fondo:#eef1f5;--texto:#1b2433;--burbuja:#fff;--borde:#cfd6e2}
+@media (prefers-color-scheme:dark){:root{--fondo:#0f1624;--texto:#e8ecf4;--burbuja:#1a2438;--borde:#2c3a55}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);display:flex;flex-direction:column;max-width:720px;margin:0 auto}
+header{background:var(--azul);color:#fff;padding:14px 16px;border-bottom:5px solid var(--amarillo)}
+header h1{font-size:1.1rem;margin:0}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:90%;padding:10px 13px;border-radius:12px;line-height:1.45;white-space:pre-wrap;border:1px solid var(--borde)}
+.bot{background:var(--burbuja);align-self:flex-start}
+.yo{background:var(--azul);color:#fff;align-self:flex-end;border-color:var(--azul)}
+#atajos{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--borde)}
+#atajos button{flex:none;border:1.5px solid var(--azul);background:transparent;color:var(--texto);border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer}
+#atajos button:hover{background:var(--amarillo);border-color:var(--amarillo);color:#14284b}
+#fila{display:flex;gap:8px;padding:10px 12px}
+#fila input{flex:1;font-size:1rem;padding:11px 13px;border:1.5px solid var(--borde);border-radius:10px;background:var(--burbuja);color:var(--texto)}
+#fila button{background:var(--azul);color:#fff;border:0;border-radius:10px;padding:0 18px;font-size:1rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amarillo);outline-offset:1px}
+small{padding:0 12px 10px;opacity:.75;font-size:.78rem}
 </style>
 </head>
 <body>
+<header>
+  <h1>Asistente de la Jefatura Política de Urcuquí</h1>
+  <p>Preguntas frecuentes sobre trámites</p>
+</header>
 
-<div class="chat">
-  <div class="header">
-    <div class="escudo">JP</div>
-    <div class="header-info">
-      <h3>Jefatura Política de Urcuquí</h3>
-      <p><span class="online"></span>Asistente Virtual Ciudadano</p>
-    </div>
-  </div>
-
-  <div class="body" id="body">
-    <div class="msg bot" id="bienvenida">
-      🏛️ Bienvenido al asistente virtual de la <b>Jefatura Política del Cantón Urcuquí</b>.<br><br>
-      ¿En qué puedo ayudarte hoy? Selecciona una opción o escribe tu consulta:
-      <div class="opciones">
-        <button onclick="responder('horarios')">🕐 Horarios</button>
-        <button onclick="responder('ubicacion')">📍 Ubicación</button>
-        <button onclick="responder('tramites')">📋 Trámites</button>
-        <button onclick="responder('requisitos')">📄 Requisitos</button>
-        <button onclick="responder('contacto')">📞 Contacto</button>
-        <button onclick="responder('quejas')">📝 Quejas</button>
-      </div>
-    </div>
-    <div class="typing" id="typing"><span></span><span></span><span></span></div>
-  </div>
-
-  <div class="footer">
-    <input type="text" id="input" placeholder="Escribe tu consulta..." autocomplete="off">
-    <button onclick="enviar()">➤</button>
-  </div>
-</div>
+<div id="chat" aria-live="polite"></div>
+<div id="atajos"></div>
+<form id="fila" onsubmit="enviar(event)">
+  <input id="texto" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Escribe tu pregunta">
+  <button type="submit">Enviar</button>
+</form>
+<small id="aviso"></small>
 
 <script>
-const body = document.getElementById('body');
-const input = document.getElementById('input');
-const typing = document.getElementById('typing');
+/* ==================================================================
+   ZONA EDITABLE: aquí se cambia todo el contenido del asistente.
+   - Lo que dice [COMPLETAR] lo debe confirmar la Jefatura Política.
+   - Cada bloque { ... }, es una pregunta. Para agregar otra, copia un
+     bloque completo (con su coma final) y cambia el texto.
+   - claves: palabras que la gente escribiría (sin tildes, minúsculas).
+   ================================================================== */
+const REVISION = "diciembre de 2026";   // cambia esta fecha cada vez que actualices
 
-const respuestas = {
-  horarios: {
-    texto: `🕐 <b>Horarios de atención:</b>
-      <ul>
-        <li>Lunes a Viernes: <b>08:00 - 17:00</b></li>
-        <li>Sábados, domingos y feriados: cerrado</li>
-        <li>Atención continua (sin cierre al mediodía)</li>
-      </ul>`,
-    opciones: ['tramites', 'contacto']
+const DATOS = [
+  {
+    boton: "¿Qué hace la Jefatura?",
+    claves: ["que es","que hace","funcion","funciones","jefe politico","jefatura","para que sirve","competencia","atribuciones"],
+    resp: "En cada cantón del Ecuador hay un Jefe Político, designado por la Presidencia de la República. Representa al Gobierno Nacional en el cantón y ejerce en él las atribuciones del Gobernador de la provincia.\n\nEste asistente responde dudas frecuentes sobre los trámites más consultados. Elige un tema de los botones o escribe tu pregunta."
   },
-  ubicacion: {
-    texto: `📍 <b>Ubicación:</b><br>
-      Calle Principal s/n, frente al parque central.<br>
-      Cantón Urcuquí, Provincia de Imbabura, Ecuador.<br><br>
-      🚌 <b>Referencia:</b> A 100 m del GAD Parroquial.`,
-    opciones: ['horarios', 'contacto']
+  {
+    boton: "Horarios y ubicación",
+    claves: ["horario","hora","atienden","abierto","donde","direccion","ubicacion","ubicados","llegar","atencion"],
+    resp: "Jefatura Política de Urcuquí:\n• Días y horario de atención: [COMPLETAR]\n• Dirección: [COMPLETAR]\n• Teléfono: [COMPLETAR]"
   },
-  tramites: {
-    texto: `📋 <b>Trámites que atendemos:</b>
-      <ul>
-        <li>Autorizaciones de eventos públicos</li>
-        <li>Actas de ingresos</li>
-        <li>Certificaciones de buena conducta</li>
-        <li>Medidas cautelares y protección</li>
-        <li>Resolución de conflictos vecinales</li>
-        <li>Permisos de funcionamiento</li>
-      </ul>`,
-    opciones: ['requisitos', 'contacto']
+  {
+    boton: "Permiso para eventos",
+    claves: ["permiso","evento","fiesta","festejo","baile","espectaculo","programa","concierto","show","autorizacion","bailoterapia","feria"],
+    resp: "Para realizar un espectáculo o evento público se necesita autorización. Según el Ministerio de Gobierno, los requisitos generales incluyen:\n• Copia de cédula del organizador\n• Autorización del Cuerpo de Bomberos\n• Autorización de la Secretaría de Gestión de Riesgos / plan de contingencia\n• Otros requisitos según el tipo de evento (por ejemplo, seguridad privada si hay venta de entradas o artistas)\n\nPlazos de referencia: eventos gratuitos, 20 días antes; eventos con fines de lucro, 30 días antes.\n\nAdemás, en el cantón Urcuquí el GAD Municipal exige su propio permiso de espectáculo público, con requisitos como plan de contingencia, permiso de bomberos y contratos del evento.\n\nDónde presentarlo en Urcuquí: [COMPLETAR: Jefatura Política, Municipio u otra oficina]. Confirma la lista completa y vigente antes de iniciar."
   },
-  requisitos: {
-    texto: `📄 <b>Requisitos generales:</b>
-      <ul>
-        <li>Cédula de identidad (original y copia)</li>
-        <li>Formulario de solicitud (entregado en ventanilla)</li>
-        <li>Documentos de respaldo según el trámite</li>
-        <li>Comparecencia personal (salvo excepciones)</li>
-      </ul>
-      ⏱️ <b>Tiempo de respuesta:</b> 3 a 5 días hábiles.`,
-    opciones: ['tramites', 'contacto']
+  {
+    boton: "Boleta de auxilio",
+    claves: ["boleta","auxilio","violencia","maltrato","agresion","proteccion","medida","golpea","amenaza","restriccion"],
+    resp: "Si vives violencia, no esperas: puedes pedir medidas de protección, como la boleta de auxilio. Es gratuita.\n\nEn una emergencia, llama al 911.\n\nSegún la ley, las medidas administrativas de protección inmediata las otorgan las Tenencias Políticas (parroquias) y las Juntas Cantonales de Protección de Derechos (cantón). También se pueden pedir en la Fiscalía, la Policía y las Unidades Judiciales.\n\nEn Urcuquí, la oficina que la emite es: [COMPLETAR: confirmar si es la Jefatura Política o la Junta Cantonal de Protección de Derechos, con dirección y teléfono]."
   },
-  contacto: {
-    texto: `📞 <b>Contacto:</b>
-      <ul>
-        <li>Teléfono: (06) 2XX-XXXX</li>
-        <li>Email: jefatura.urcuqui@gob.ec</li>
-        <li>WhatsApp institucional: 0999-XXX-XXX</li>
-      </ul>`,
-    opciones: ['horarios', 'ubicacion']
+  {
+    boton: "Quejas y denuncias",
+    claves: ["queja","denuncia","reclamo","denunciar","problema","vecino","conflicto","mediacion"],
+    resp: "Para quejas o conflictos:\n• Casos que atiende la Jefatura: [COMPLETAR]\n• Documentos: [COMPLETAR]\n\nSi se trata de un delito, la denuncia se presenta en la Fiscalía o la Policía Nacional."
   },
-  quejas: {
-    texto: `📝 <b>Quejas y sugerencias:</b>
-      <ul>
-        <li>Libro de reclamaciones físico en ventanilla</li>
-        <li>Correo: quejas.urcuqui@gob.ec</li>
-        <li>Presencial: Lunes a Viernes</li>
-      </ul>
-      Su opinión nos ayuda a mejorar el servicio.`,
-    opciones: ['contacto', 'tramites']
+  {
+    boton: "Contacto",
+    claves: ["contacto","telefono","llamar","correo","email","whatsapp","comunicarme","hablar","numero"],
+    resp: "Puedes comunicarte con la Jefatura Política de Urcuquí:\n• Teléfono: [COMPLETAR]\n• Correo: [COMPLETAR]\n• Dirección: [COMPLETAR]"
   },
-  default: {
-    texto: `🤔 No encontré información sobre eso. Puedes preguntarme sobre:
-      <ul>
-        <li>Horarios de atención</li>
-        <li>Ubicación de la jefatura</li>
-        <li>Trámites disponibles</li>
-        <li>Requisitos generales</li>
-        <li>Contacto institucional</li>
-        <li>Quejas y sugerencias</li>
-      </ul>`,
-    opciones: ['horarios', 'tramites', 'contacto']
+  {
+    boton: "Emergencias",
+    claves: ["emergencia","urgente","911","policia","ambulancia","bomberos","peligro","robo","incendio"],
+    resp: "En una emergencia llama al 911 (Policía, ambulancia y bomberos). La Jefatura Política no atiende emergencias inmediatas."
   }
-};
+];
 
-function addMsg(texto, isUser, opciones = []) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + (isUser ? 'user' : 'bot');
-  let html = texto;
-  if (opciones.length > 0) {
-    html += '<div class="opciones">';
-    opciones.forEach(op => {
-      const label = {
-        horarios: '🕐 Horarios', ubicacion: '📍 Ubicación',
-        tramites: '📋 Trámites', requisitos: '📄 Requisitos',
-        contacto: '📞 Contacto', quejas: '📝 Quejas'
-      }[op];
-      html += `<button onclick="responder('${op}')">${label}</button>`;
-    });
-    html += '</div>';
+const SALUDO = "¡Hola! Soy el asistente de la Jefatura Política de Urcuquí. Elige un tema de abajo o escribe tu pregunta.";
+const NO_ENTIENDO = "No encontré una respuesta a eso. Prueba con otras palabras (por ejemplo: horario, permiso, boleta, contacto) o elige un tema de los botones.\n\nTambién puedes acudir directamente a la Jefatura Política: [COMPLETAR teléfono y dirección].";
+/* ======================== fin de la zona editable ======================== */
+
+const chat = document.getElementById("chat");
+const atajos = document.getElementById("atajos");
+const campo = document.getElementById("texto");
+document.getElementById("aviso").textContent =
+  "Asistente informativo, revisado en " + REVISION + ". No ingreses datos personales. Para trámites oficiales, acude a la Jefatura Política.";
+
+function limpiar(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ");
+}
+function mostrar(texto, quien){
+  const d = document.createElement("div");
+  d.className = "msg " + quien;
+  d.textContent = texto;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+function buscar(pregunta){
+  const q = " " + limpiar(pregunta) + " ";
+  let mejor = null, max = 0;
+  for(const item of DATOS){
+    let puntos = 0;
+    for(const c of item.claves){ if(q.includes(limpiar(c))) puntos++; }
+    if(puntos > max){ max = puntos; mejor = item; }
   }
-  div.innerHTML = html;
-  body.insertBefore(div, typing);
-  body.scrollTop = body.scrollHeight;
+  return mejor ? mejor.resp : NO_ENTIENDO;
 }
-
-function buscarRespuesta(texto) {
-  const t = texto.toLowerCase();
-  if (t.includes('horario') || t.includes('atiende') || t.includes('hora')) return 'horarios';
-  if (t.includes('ubicacion') || t.includes('dirección') || t.includes('donde') || t.includes('dónde')) return 'ubicacion';
-  if (t.includes('trámite') || t.includes('tramite') || t.includes('gestión') || t.includes('gestion')) return 'tramites';
-  if (t.includes('requisito') || t.includes('documento') || t.includes('necesito')) return 'requisitos';
-  if (t.includes('contacto') || t.includes('teléfono') || t.includes('telefono') || t.includes('correo') || t.includes('email')) return 'contacto';
-  if (t.includes('queja') || t.includes('sugerencia') || t.includes('reclamo') || t.includes('denuncia')) return 'quejas';
-  return 'default';
+function enviar(e){
+  e.preventDefault();
+  const t = campo.value.trim();
+  if(!t) return;
+  campo.value = "";
+  mostrar(t, "yo");
+  setTimeout(()=>mostrar(buscar(t), "bot"), 250);
 }
-
-function responder(clave) {
-  const r = respuestas[clave] || respuestas.default;
-  typing.classList.add('active');
-  body.scrollTop = body.scrollHeight;
-  setTimeout(() => {
-    typing.classList.remove('active');
-    addMsg(r.texto, false, r.opciones);
-  }, 700);
+for(const item of DATOS){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = item.boton;
+  b.onclick = () => { mostrar(item.boton, "yo"); setTimeout(()=>mostrar(item.resp, "bot"), 250); };
+  atajos.appendChild(b);
 }
-
-function enviar() {
-  const texto = input.value.trim();
-  if (!texto) return;
-  addMsg(texto, true);
-  input.value = '';
-  const clave = buscarRespuesta(texto);
-  responder(clave);
-}
-
-input.addEventListener('keypress', e => { if (e.key === 'Enter') enviar(); });
+mostrar(SALUDO, "bot");
 </script>
 </body>
 </html>
