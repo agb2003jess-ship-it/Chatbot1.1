@@ -6,34 +6,58 @@
 <title>Asistente Jefatura Política de Urcuquí</title>
 <meta name="description" content="Preguntas frecuentes sobre trámites de la Jefatura Política de Urcuquí, Imbabura, Ecuador.">
 <style>
-:root{--azul:#14284b;--amarillo:#f2b705;--fondo:#eef1f5;--texto:#1b2433;--burbuja:#fff;--borde:#cfd6e2}
-@media (prefers-color-scheme:dark){:root{--fondo:#0f1624;--texto:#e8ecf4;--burbuja:#1a2438;--borde:#2c3a55}}
+:root{--azul:#14284b;--azul2:#1f3c70;--amarillo:#f2b705;--rojo:#c8102e;--fondo:#e8eef6;--texto:#1b2433;--burbuja:#fff;--borde:#cfd6e2;--tarjeta:#fff;--sombra:0 2px 10px rgba(20,40,75,.12)}
+@media (prefers-color-scheme:dark){:root{--fondo:#0b1220;--texto:#e8ecf4;--burbuja:#17223a;--borde:#2c3a55;--tarjeta:#17223a;--sombra:0 2px 10px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);display:flex;flex-direction:column;max-width:720px;margin:0 auto}
-header{background:var(--azul);color:#fff;padding:14px 16px;border-bottom:5px solid var(--amarillo)}
-header h1{font-size:1.1rem;margin:0}
-header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
-#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:90%;padding:10px 13px;border-radius:12px;line-height:1.45;white-space:pre-wrap;border:1px solid var(--borde)}
-.bot{background:var(--burbuja);align-self:flex-start}
-.yo{background:var(--azul);color:#fff;align-self:flex-end;border-color:var(--azul)}
-#atajos{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--borde)}
-#atajos button{flex:none;border:1.5px solid var(--azul);background:transparent;color:var(--texto);border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto)}
+.app{height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;background:var(--fondo);box-shadow:0 0 40px rgba(0,0,0,.15)}
+header{position:relative;background:linear-gradient(160deg,var(--azul),var(--azul2));color:#fff;padding:16px 18px 54px;overflow:hidden}
+header::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--amarillo) 50%,#1b4fa3 50% 75%,var(--rojo) 75%)}
+.marca{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.escudo{width:46px;height:46px;border-radius:50%;background:var(--amarillo);display:grid;place-items:center;font-size:24px;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+header h1{font-size:1.15rem;margin:0;line-height:1.2}
+header p{margin:3px 0 0;font-size:.85rem;opacity:.85}
+header svg{position:absolute;left:0;bottom:-1px;width:100%;height:56px}
+#chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.fila-msg{display:flex;gap:8px;align-items:flex-end}
+.fila-msg.yo{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;background:var(--azul);display:grid;place-items:center;font-size:15px;flex:none}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;line-height:1.5;white-space:pre-wrap;box-shadow:var(--sombra)}
+.bot .msg{background:var(--burbuja);border-bottom-left-radius:4px;border-left:4px solid var(--amarillo)}
+.yo .msg{background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+.escribiendo{display:flex;gap:5px;padding:14px 16px}
+.escribiendo i{width:8px;height:8px;border-radius:50%;background:var(--azul2);opacity:.4;animation:salto 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes salto{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:2px 0 4px}
+.tarjeta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--tarjeta);color:var(--texto);border:1.5px solid var(--borde);border-radius:14px;padding:13px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;box-shadow:var(--sombra);transition:transform .15s,border-color .15s}
+.tarjeta .ico{font-size:1.6rem;line-height:1}
+.tarjeta:hover{transform:translateY(-2px);border-color:var(--amarillo)}
+#atajos{display:none;gap:8px;overflow-x:auto;padding:8px 14px}
+#atajos.ver{display:flex}
+#atajos button{flex:none;border:1.5px solid var(--azul2);background:var(--tarjeta);color:var(--texto);border-radius:999px;padding:7px 13px;font:inherit;font-size:.86rem;cursor:pointer}
 #atajos button:hover{background:var(--amarillo);border-color:var(--amarillo);color:#14284b}
-#fila{display:flex;gap:8px;padding:10px 12px}
-#fila input{flex:1;font-size:1rem;padding:11px 13px;border:1.5px solid var(--borde);border-radius:10px;background:var(--burbuja);color:var(--texto)}
-#fila button{background:var(--azul);color:#fff;border:0;border-radius:10px;padding:0 18px;font-size:1rem;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--amarillo);outline-offset:1px}
-small{padding:0 12px 10px;opacity:.75;font-size:.78rem}
+#fila{display:flex;gap:8px;padding:10px 14px;background:var(--tarjeta);border-top:1px solid var(--borde)}
+#fila input{flex:1;font-size:1rem;padding:12px 16px;border:1.5px solid var(--borde);border-radius:999px;background:var(--fondo);color:var(--texto)}
+#fila button{background:var(--amarillo);color:#14284b;font-weight:700;border:0;border-radius:999px;padding:0 20px;font-size:1rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+small{padding:6px 16px 10px;opacity:.7;font-size:.76rem;text-align:center;background:var(--tarjeta)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-  <h1>Asistente de la Jefatura Política de Urcuquí</h1>
-  <p>Preguntas frecuentes sobre trámites</p>
+  <div class="marca">
+    <div class="escudo" aria-hidden="true">🏛️</div>
+    <div>
+      <h1>Jefatura Política de Urcuquí</h1>
+      <p>Asistente virtual · Imbabura, Ecuador</p>
+    </div>
+  </div>
+  <svg viewBox="0 0 800 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V44L90 30l60 14 90-34 70 30 80-22 60 26 100-30 80 28 90-24 80 24V56z" fill="#2c5aa0" opacity=".45"/><path d="M0 56V48l120-18 70 22 110-34 90 30 120-26 90 26 110-20 90 22V56z" fill="var(--fondo)"/></svg>
 </header>
-
 <div id="chat" aria-live="polite"></div>
 <div id="atajos"></div>
 <form id="fila" onsubmit="enviar(event)">
@@ -41,11 +65,12 @@ small{padding:0 12px 10px;opacity:.75;font-size:.78rem}
   <button type="submit">Enviar</button>
 </form>
 <small id="aviso"></small>
+</div>
 
 <script>
 /* ==================================================================
    ZONA EDITABLE: aquí se cambia todo el contenido del asistente.
-   - Lo que dice [COMPLETAR] lo debe confirmar la Jefatura Política.
+   - Revisa cada cierto tiempo que los datos sigan vigentes.
    - Cada bloque { ... }, es una pregunta. Para agregar otra, copia un
      bloque completo (con su coma final) y cambia el texto.
    - claves: palabras que la gente escribiría (sin tildes, minúsculas).
@@ -55,43 +80,63 @@ const REVISION = "diciembre de 2026";   // cambia esta fecha cada vez que actual
 const DATOS = [
   {
     boton: "¿Qué hace la Jefatura?",
-    claves: ["que es","que hace","funcion","funciones","jefe politico","jefatura","para que sirve","competencia","atribuciones"],
-    resp: "En cada cantón del Ecuador hay un Jefe Político, designado por la Presidencia de la República. Representa al Gobierno Nacional en el cantón y ejerce en él las atribuciones del Gobernador de la provincia.\n\nEste asistente responde dudas frecuentes sobre los trámites más consultados. Elige un tema de los botones o escribe tu pregunta."
+    icono: "🏛️",
+    claves: ["que es","que hace","funcion","funciones","jefe politico","jefatura","para que sirve","competencia","atribuciones","hacen"],
+    resp: "La Jefatura Política representa al Gobierno Nacional en el cantón. Según la Gobernación de Imbabura, entre sus tareas están:\n• Supervisar las dependencias públicas del cantón\n• Recibir denuncias por violación de derechos humanos y enviarlas a la autoridad competente\n• Mediar en conflictos sociales y comunitarios\n• Firmar los listados de socios para formar cooperativas\n• Coordinar con los Tenientes Políticos el control de locales y establecimientos\n• Apoyar la seguridad ciudadana junto con la Policía Nacional\n• Apoyar al Consejo Nacional Electoral en las elecciones\n\nElige un tema de los botones o escribe tu pregunta."
   },
   {
     boton: "Horarios y ubicación",
+    icono: "📍",
     claves: ["horario","hora","atienden","abierto","donde","direccion","ubicacion","ubicados","llegar","atencion"],
-    resp: "Jefatura Política de Urcuquí:\n• Días y horario de atención: [COMPLETAR]\n• Dirección: [COMPLETAR]\n• Teléfono: [COMPLETAR]"
+    resp: "Jefatura Política de Urcuquí:\n• Dirección: Abdón Calderón entre González Suárez y Antonio Ante, Urcuquí.\n• Teléfono: (06) 293-9185\n• Horario: la Jefatura no publica su horario en internet. Las oficinas públicas de la zona atienden normalmente de lunes a viernes, de 08h00 a 17h00.\n\nDirección y teléfono tomados del directorio de la Gobernación de Imbabura. Te recomendamos llamar antes de ir."
   },
   {
     boton: "Permiso para eventos",
+    icono: "🎉",
     claves: ["permiso","evento","fiesta","festejo","baile","espectaculo","programa","concierto","show","autorizacion","bailoterapia","feria"],
-    resp: "Para realizar un espectáculo o evento público se necesita autorización. Según el Ministerio de Gobierno, los requisitos generales incluyen:\n• Copia de cédula del organizador\n• Autorización del Cuerpo de Bomberos\n• Autorización de la Secretaría de Gestión de Riesgos / plan de contingencia\n• Otros requisitos según el tipo de evento (por ejemplo, seguridad privada si hay venta de entradas o artistas)\n\nPlazos de referencia: eventos gratuitos, 20 días antes; eventos con fines de lucro, 30 días antes.\n\nAdemás, en el cantón Urcuquí el GAD Municipal exige su propio permiso de espectáculo público, con requisitos como plan de contingencia, permiso de bomberos y contratos del evento.\n\nDónde presentarlo en Urcuquí: [COMPLETAR: Jefatura Política, Municipio u otra oficina]. Confirma la lista completa y vigente antes de iniciar."
+    resp: "Para realizar un espectáculo o evento público se necesita autorización. Según el Ministerio de Gobierno, los requisitos generales incluyen:\n• Copia de cédula del organizador\n• Autorización del Cuerpo de Bomberos\n• Autorización de la Secretaría de Gestión de Riesgos / plan de contingencia\n• Otros requisitos según el tipo de evento (por ejemplo, seguridad privada si hay venta de entradas o artistas)\n\nPlazos de referencia: eventos gratuitos, 20 días antes; eventos con fines de lucro, 30 días antes.\n\nDónde se presenta: el Ministerio indica la Intendencia General de Policía, la Comisaría Nacional de Policía o la Tenencia Política de la localidad. En Urcuquí hay una Comisaría Nacional de Policía (Abdón Calderón entre González Suárez y Antonio Ante, tel. (06) 293-9108).\n\nAdemás, el GAD Municipal de Urcuquí (calle Guzmán y Antonio Ante, tel. (06) 293-9125) exige su propio permiso de espectáculo público.\n\nConfirma la lista completa y vigente antes de iniciar. Si tienes dudas sobre cuál oficina te corresponde, la Jefatura Política puede orientarte."
   },
   {
     boton: "Boleta de auxilio",
+    icono: "🛡️",
     claves: ["boleta","auxilio","violencia","maltrato","agresion","proteccion","medida","golpea","amenaza","restriccion"],
-    resp: "Si vives violencia, no esperas: puedes pedir medidas de protección, como la boleta de auxilio. Es gratuita.\n\nEn una emergencia, llama al 911.\n\nSegún la ley, las medidas administrativas de protección inmediata las otorgan las Tenencias Políticas (parroquias) y las Juntas Cantonales de Protección de Derechos (cantón). También se pueden pedir en la Fiscalía, la Policía y las Unidades Judiciales.\n\nEn Urcuquí, la oficina que la emite es: [COMPLETAR: confirmar si es la Jefatura Política o la Junta Cantonal de Protección de Derechos, con dirección y teléfono]."
+    resp: "Si vives violencia, no esperes: puedes pedir medidas de protección, como la boleta de auxilio. Es gratuita.\n\nEn una emergencia, llama al 911.\n\nSegún la ley, las medidas administrativas de protección inmediata las otorgan las Tenencias Políticas (en las parroquias) y las Juntas Cantonales de Protección de Derechos (en el cantón). También se pueden pedir en la Fiscalía, la Policía y las Unidades Judiciales.\n\nSi vives en la parroquia San Blas, la Tenencia Política atiende al (06) 293-9278.\n\nPara el resto del cantón, acude a la Junta Cantonal de Protección de Derechos de Urcuquí: calle Guzmán, frente a la Unidad Educativa Urcuquí. Atiende de lunes a viernes, de 08h00 a 17h00. Teléfono del GAD Municipal: (06) 293-9125."
   },
   {
     boton: "Quejas y denuncias",
-    claves: ["queja","denuncia","reclamo","denunciar","problema","vecino","conflicto","mediacion"],
-    resp: "Para quejas o conflictos:\n• Casos que atiende la Jefatura: [COMPLETAR]\n• Documentos: [COMPLETAR]\n\nSi se trata de un delito, la denuncia se presenta en la Fiscalía o la Policía Nacional."
+    icono: "📝",
+    claves: ["queja","denuncia","reclamo","denunciar","problema","vecino","conflicto","mediacion","derechos humanos","comunidad"],
+    resp: "La Jefatura Política puede ayudarte con:\n• Denuncias por violación de derechos humanos: las recibe y las envía a la autoridad competente.\n• Conflictos sociales o comunitarios: interviene como mediadora.\n\nSi se trata de un delito, la denuncia se presenta en la Fiscalía o la Policía Nacional.\n\nLleva tu cédula y, si los tienes, documentos, fotos o mensajes relacionados con lo ocurrido."
+  },
+  {
+    boton: "Cooperativas",
+    icono: "🤝",
+    claves: ["cooperativa","cooperativas","socios","asociacion","formar una cooperativa","crear cooperativa"],
+    resp: "Las cooperativas se constituyen ante la Superintendencia de Economía Popular y Solidaria (SEPS), con un trámite que empieza en seps.gob.ec.\n\nEl proceso incluye: reserva del nombre, acta constitutiva firmada por los socios fundadores, lista de fundadores con cédula y aporte inicial, y el formulario único de constitución. El número mínimo de socios y el capital inicial dependen del tipo de cooperativa (por ejemplo, las de ahorro y crédito necesitan al menos 50 socios).\n\nLa Gobernación de Imbabura indica que la Jefatura Política firma los listados de socios para formar cooperativas en su jurisdicción. Consulta en la Jefatura si te lo piden en tu caso."
   },
   {
     boton: "Contacto",
+    icono: "📞",
     claves: ["contacto","telefono","llamar","correo","email","whatsapp","comunicarme","hablar","numero"],
-    resp: "Puedes comunicarte con la Jefatura Política de Urcuquí:\n• Teléfono: [COMPLETAR]\n• Correo: [COMPLETAR]\n• Dirección: [COMPLETAR]"
+    resp: "Jefatura Política de Urcuquí:\n• Teléfono: (06) 293-9185\n• Correo: jpurcuqui@gobernacionimbabura.gob.ec\n• Dirección: Abdón Calderón entre González Suárez y Antonio Ante, Urcuquí\n\nSi no contestan, puedes llamar a la Gobernación de Imbabura, en Ibarra: (06) 295-0815."
   },
   {
     boton: "Emergencias",
+    icono: "🚨",
     claves: ["emergencia","urgente","911","policia","ambulancia","bomberos","peligro","robo","incendio"],
     resp: "En una emergencia llama al 911 (Policía, ambulancia y bomberos). La Jefatura Política no atiende emergencias inmediatas."
   }
 ];
 
 const SALUDO = "¡Hola! Soy el asistente de la Jefatura Política de Urcuquí. Elige un tema de abajo o escribe tu pregunta.";
-const NO_ENTIENDO = "No encontré una respuesta a eso. Prueba con otras palabras (por ejemplo: horario, permiso, boleta, contacto) o elige un tema de los botones.\n\nTambién puedes acudir directamente a la Jefatura Política: [COMPLETAR teléfono y dirección].";
+const NO_ENTIENDO = "No encontré una respuesta a eso. Prueba con otras palabras (por ejemplo: horario, permiso, boleta, contacto) o elige un tema de los botones.\n\nTambién puedes acudir directamente a la Jefatura Política: llama al (06) 293-9185.";
+const SOCIAL = [
+  { claves:["hola","holi","buenas","buenos dias","buen dia","buenas tardes","buenas noches","saludos","hey","que tal"], resp: SALUDO },
+  { claves:["gracias","muchas gracias","muy amable","listo gracias"], resp: "¡Con gusto! Si tienes otra duda, escríbela o elige un tema de los botones." },
+  { claves:["chao","chau","adios","hasta luego","nos vemos","bye"], resp: "¡Hasta pronto! Que tengas un buen día." },
+  { claves:["ayuda","ayudame","ayudenme","menu","opciones","temas","que puedes hacer","que haces"], resp: "Puedo orientarte sobre:\n• Horarios y ubicación\n• Permisos para eventos\n• Boleta de auxilio\n• Quejas y denuncias\n• Contacto y emergencias\n\nElige un botón o escribe tu pregunta." }
+];
+
 /* ======================== fin de la zona editable ======================== */
 
 const chat = document.getElementById("chat");
@@ -103,12 +148,34 @@ document.getElementById("aviso").textContent =
 function limpiar(t){
   return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ");
 }
+function fila(quien){
+  const f = document.createElement("div");
+  f.className = "fila-msg " + quien;
+  if(quien === "bot"){ const a = document.createElement("div"); a.className = "av"; a.textContent = "🏛️"; f.appendChild(a); }
+  chat.appendChild(f);
+  return f;
+}
 function mostrar(texto, quien){
+  const f = fila(quien);
   const d = document.createElement("div");
-  d.className = "msg " + quien;
+  d.className = "msg";
   d.textContent = texto;
-  chat.appendChild(d);
+  f.appendChild(d);
   chat.scrollTop = chat.scrollHeight;
+}
+function responderBot(texto){
+  const f = fila("bot");
+  const e = document.createElement("div");
+  e.className = "msg escribiendo";
+  e.innerHTML = "<i></i><i></i><i></i>";
+  f.appendChild(e);
+  chat.scrollTop = chat.scrollHeight;
+  setTimeout(()=>{ e.className = "msg"; e.textContent = texto; chat.scrollTop = chat.scrollHeight; }, 650);
+}
+function preguntar(texto, resp){
+  atajos.classList.add("ver");
+  mostrar(texto, "yo");
+  responderBot(resp !== undefined ? resp : buscar(texto));
 }
 function buscar(pregunta){
   const q = " " + limpiar(pregunta) + " ";
@@ -118,24 +185,40 @@ function buscar(pregunta){
     for(const c of item.claves){ if(q.includes(limpiar(c))) puntos++; }
     if(puntos > max){ max = puntos; mejor = item; }
   }
-  return mejor ? mejor.resp : NO_ENTIENDO;
+  if(mejor) return mejor.resp;
+  for(const s of SOCIAL){
+    for(const c of s.claves){ if(q.includes(" " + c + " ")) return s.resp; }
+  }
+  return NO_ENTIENDO;
 }
 function enviar(e){
   e.preventDefault();
   const t = campo.value.trim();
   if(!t) return;
   campo.value = "";
-  mostrar(t, "yo");
-  setTimeout(()=>mostrar(buscar(t), "bot"), 250);
+  preguntar(t);
 }
+
+/* Bienvenida con tarjetas */
+mostrar(SALUDO, "bot");
+const grid = document.createElement("div");
+grid.className = "tarjetas";
 for(const item of DATOS){
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = item.boton;
-  b.onclick = () => { mostrar(item.boton, "yo"); setTimeout(()=>mostrar(item.resp, "bot"), 250); };
-  atajos.appendChild(b);
+  b.className = "tarjeta";
+  b.innerHTML = '<span class="ico"></span><span class="tit"></span>';
+  b.querySelector(".ico").textContent = item.icono || "💬";
+  b.querySelector(".tit").textContent = item.boton;
+  b.onclick = () => preguntar(item.boton, item.resp);
+  grid.appendChild(b);
+  const c = document.createElement("button");
+  c.type = "button";
+  c.textContent = (item.icono || "💬") + " " + item.boton;
+  c.onclick = () => preguntar(item.boton, item.resp);
+  atajos.appendChild(c);
 }
-mostrar(SALUDO, "bot");
+chat.appendChild(grid);
 </script>
 </body>
 </html>
